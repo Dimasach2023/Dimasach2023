@@ -1,3 +1,4 @@
+
 name: Generate contribution snake
 
 on:
@@ -15,14 +16,20 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
+      # Скачиваем репозиторий
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Генерируем змейку
       - name: Generate snake animation
         uses: Platane/snk@v3
         with:
           github_user_name: Dimasach2023
           outputs: |
-            dist/github-contribution-grid-snake.svg?palette=github-dark-blue
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake.svg?palette=github-dark&color_snake=%237df9ff&color_dots=%230d1b2a,%23123e66,%23126782,%2300a6d2,%234cc9f0
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=%237df9ff&color_dots=%230d1b2a,%23123e66,%23126782,%2300a6d2,%234cc9f0
 
+      # Сохраняем результат в репозиторий
       - name: Commit generated files
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
